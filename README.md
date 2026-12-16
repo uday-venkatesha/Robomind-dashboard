@@ -1,14 +1,12 @@
 # RoboMind Explorer
 
-A robotics data workspace for searching real demonstrations, inspecting video and telemetry, uploading robot sessions, and saving independent AI and human performance scores from 0 to 1.
+**[Open the live RoboMind dashboard](https://robomind-explorer.vercel.app)**
 
-The included DROID pilot contains **20 real episodes** (10 source successes and 10 source failures), with two camera views per episode. The app supports keyword and semantic search, timestamped evidence, human review, anomaly analysis, and a grouped evaluation pipeline. Uploaded videos and results are stored locally in SQLite and files.
+The hosted dashboard is available for browsing the recorded collection. Cloud uploads and AI evaluation are pending backend deployment; run locally using the steps below to use those features.
+
+## Run locally — quick start
 
 **Local operation does not require Vercel, Railway, Docker, or a cloud deployment.** OpenAI is needed only for automatic visual evaluation. You can browse the included data, upload videos, and save human ratings without an API key. Semantic search downloads its embedding model on first use; keyword search works without that download.
-
-Held-out AI accuracy and training improvement have not yet been established. A saved AI score is an assessment of one session, not a benchmark result. The pilot is a small convenience sample; source outcome labels, reviewed labels, and model predictions remain separate.
-
-## Quick start for the existing checkout
 
 If dependencies are already installed and the root `.env` already contains your OpenAI key:
 
@@ -352,6 +350,14 @@ node scripts/evaluate-search.mjs ../artifacts/search-judgments.json
 ```
 
 This compares BM25 and MiniLM using pooled nDCG@5 and Hit@5 and writes `artifacts/search-evaluation.json`. Every returned top-five result needs a relevance judgment. No quality score is claimed before those judgments exist. Synthetic data is used only in tests.
+
+## About the project
+
+A robotics data workspace for searching real demonstrations, inspecting video and telemetry, uploading robot sessions, and saving independent AI and human performance scores from 0 to 1.
+
+The included DROID pilot contains **20 real episodes** (10 source successes and 10 source failures), with two camera views per episode. The app supports keyword and semantic search, timestamped evidence, human review, anomaly analysis, and a grouped evaluation pipeline. Uploaded videos and results are stored locally in SQLite and files.
+
+Held-out AI accuracy and training improvement have not yet been established. A saved AI score is an assessment of one session, not a benchmark result. The pilot is a small convenience sample; source outcome labels, reviewed labels, and model predictions remain separate.
 
 ## Architecture
 
