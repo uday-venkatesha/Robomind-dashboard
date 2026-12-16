@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements-api.lock
+!pipeline/
+!pipeline/robomind/
+!pipeline/robomind/*.py
+!web/
+!web/public/
+!web/public/data/
+!web/public/data/manifest.json

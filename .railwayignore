@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.env.*
+data
+artifacts
+web/node_modules
+web/dist
+web/.vercel
+web/public/media
+__pycache__
+.pytest_cache
