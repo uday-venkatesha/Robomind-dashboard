@@ -2,8 +2,8 @@
 .venv
 .env
 .env.*
-data
-artifacts
+/data
+/artifacts
 web/node_modules
 web/dist
 web/.vercel

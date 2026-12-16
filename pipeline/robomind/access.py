@@ -25,6 +25,8 @@ class Access:
                 raise ValueError('Production requires an access password (16+ characters) and session secret (32+ characters)')
             if not os.getenv('ROBOMIND_DATA_DIR'):
                 raise ValueError('Production requires ROBOMIND_DATA_DIR on a persistent volume')
+            if os.getenv('RAILWAY_SERVICE_ID') and os.getenv('RAILWAY_VOLUME_MOUNT_PATH') != os.getenv('ROBOMIND_DATA_DIR'):
+                raise ValueError('Attach a Railway persistent volume at ROBOMIND_DATA_DIR before starting')
             if not self.origins or any(not o.startswith('https://') or '*' in o for o in self.origins):
                 raise ValueError('Production requires explicit HTTPS dashboard origins')
         self.key = hashlib.sha256((secret + '\0' + self.password).encode()).digest()

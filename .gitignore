@@ -7,7 +7,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
-data/
+/data/
 artifacts/
 .DS_Store
 *.tsbuildinfo

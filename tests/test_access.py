@@ -21,6 +21,13 @@ def test_production_fails_closed(secure, monkeypatch):
         create_app()
 
 
+def test_railway_requires_attached_volume(secure, monkeypatch):
+    monkeypatch.setenv('RAILWAY_SERVICE_ID', 'test-service')
+    monkeypatch.delenv('RAILWAY_VOLUME_MOUNT_PATH', raising=False)
+    with pytest.raises(ValueError, match='persistent volume'):
+        create_app()
+
+
 def test_private_routes_login_cors_and_restart(secure):
     with TestClient(create_app()) as client:
         health=client.get('/api/health')
