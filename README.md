@@ -386,6 +386,7 @@ Static JSON contracts are in `web/src/types.ts`; visual-output schemas are in `p
 
 Local setup is complete when the dashboard and API run on ports 5173 and 8000. For Vercel/Railway hosting, see [deployment configuration](docs/DEPLOYMENT.md) and [the last deployment status](docs/DEPLOYMENT_STATUS.md). Configuration files alone do not establish that a live deployment succeeded.
 
+- [Complete project, tools, and architecture guide](docs/PROJECT_GUIDE.md)
 - [Session API and scoring details](docs/SESSIONS.md)
 - [Annotation and evaluation protocol](docs/ANNOTATION.md)
 - [Recorded validation and first live OpenAI result](docs/VALIDATION.md)
